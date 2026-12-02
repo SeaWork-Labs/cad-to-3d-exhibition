@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>智慧农业 AI 展厅 · 三维方案</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <canvas id="scene"></canvas>
+  </div>
+  <div id="labels"></div>
+
+  <!-- 顶栏 -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">麦</div>
+      <div class="brand-txt">
+        <b>麦麦科技集团</b>
+        <span>AGRICULTURAL AI SHOWROOM</span>
+      </div>
+      <div class="brand-divider"></div>
+      <div class="brand-project">智慧农业 AI 展厅 · <i>28550 × 12650 mm</i></div>
+    </div>
+    <div class="top-meta">
+      <span class="tag-dim">CAD 图纸还原</span>
+      <span class="tag-live">实时渲染</span>
+      <button class="ghost-btn" id="btnLayout2D">平面布局图</button>
+      <button class="ghost-btn" id="btnExport">导出图片</button>
+    </div>
+  </header>
+
+  <div class="hint">左键拖拽旋转 · 滚轮缩放 · 右键平移</div>
+
+  <!-- 视图 -->
+  <nav class="view-list">
+    <button class="view-btn on" data-view="overview"><i>◉</i>三维全景</button>
+    <button class="view-btn" data-view="top"><i>▤</i>俯视图</button>
+    <button class="view-btn" data-view="front"><i>▭</i>主视图</button>
+    <button class="view-btn" data-view="walk"><i>➤</i>人视漫游</button>
+  </nav>
+
+  <!-- 图层 -->
+  <div class="switch-list">
+    <label class="sw"><input type="checkbox" id="swDim" checked /><i></i><span class="dim-label">尺寸标注</span></label>
+    <label class="sw"><input type="checkbox" id="swRoute" checked /><i></i><span class="dim-label">参观动线</span></label>
+    <label class="sw"><input type="checkbox" id="swCeil" checked /><i></i><span class="dim-label">天花灯光</span></label>
+    <label class="sw"><input type="checkbox" id="swFurn" checked /><i></i><span class="dim-label">软装家具</span></label>
+    <label class="sw"><input type="checkbox" id="swLabel" checked /><i></i><span class="dim-label">展项标签</span></label>
+  </div>
+
+  <!-- 解说面板 -->
+  <aside class="panel" id="rightPanel">
+    <div class="st-head">
+      <span class="st-no" id="stNo">01</span>
+      <span class="st-zone" id="stZone">序厅 · 品牌入口</span>
+    </div>
+    <h2 class="st-title" id="stTitle">品牌主墙 · 第一印象</h2>
+    <div class="st-body" id="stText"></div>
+    <div class="st-metrics" id="stMetrics"></div>
+    <div class="st-nav">
+      <button id="btnPrev">上一站</button>
+      <button id="btnNext">下一站</button>
+    </div>
+  </aside>
+
+  <!-- 底部故事条 -->
+  <div class="storybar">
+    <button class="play" id="btnPlay"><span id="playIco">▶</span></button>
+    <div class="track-wrap">
+      <div class="track"><span class="fill" id="progressBar"></span></div>
+      <div class="story-dots" id="storyTrack"></div>
+    </div>
+    <div class="progress" id="stCount">01 / 08</div>
+  </div>
+
+  <div class="p-note">
+    外轮廓 28550 × 12650 mm（面积 320 ㎡，结构层高 3600，吊顶 3050）<br />
+    几何按 CAD 图纸像素实测还原（15.42 mm/px，误差约 ±150 mm）；<br />
+    分区功能标注未在图中识读，当前按通用展厅动线设定，可按需调整。
+  </div>
+
+  <!-- 2D 平面 -->
+  <div id="layout2d">
+    <div class="layout-head">
+      <h3>平面布局图</h3>
+      <p>尺寸单位 mm · 虚线为实测轴网 · 绿色虚线为参观动线</p>
+    </div>
+    <button class="layout-close" id="btnCloseLayout">返回三维</button>
+    <canvas id="layoutCanvas"></canvas>
+  </div>
+
+  <!-- 加载 -->
+  <div class="loading" id="loading">
+    <div class="ld-mark">麦</div>
+    <div class="ld-txt">正在构建展厅场景</div>
+    <div class="ld-bar"><i></i></div>
+  </div>
+</div>
+
+<script src="libs/three.min.js"></script>
+<script src="libs/OrbitControls.js"></script>
+<script src="libs/RoomEnvironment.js"></script>
+<script src="js/data.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/layout2d.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
